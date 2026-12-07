@@ -1,3 +1,46 @@
+pve-manager (8.4.19-pxvirt1) bookworm; urgency=medium
+
+  * ui: qemu: add unattended OS installation support in the create wizard (under
+    OS advanced options) and Cloud-Init panel, including ISO detection,
+    installer-specific options, Kickstart environment group selection, domain
+    join, custom snippet support, autoinstall preview, and automatic cloud-init
+    drive and boot order setup.
+
+  * ui: qemu: add RDP enhancements option (encoder, VA-API encoder node, max
+    FPS, bitrate, resize on connect) and render node configuration for
+    virtio-gl displays.
+
+  * ui/api: qemu: add RDP (via vds-connect) and RDP (Web) console options for
+    VMs, allow ticket-authenticated access to rdpwebsocket, and set COOP/COEP
+    headers for the web RDP console.
+
+  * ui: storage: enable downloading backups (non-PBS), ISOs, container
+    templates, and snippets, and allow uploading backup archives and snippets.
+
+  * ui: support punycode encoding and decoding for VM and container names across
+    creation, editing, cloning, restoring, importing, and display views.
+
+  * api/ui: replace pvereport with asynchronous sosreport generation and
+    task-based archive download.
+
+  * api: apt: add RPM/DNF package backend support for updates, repositories,
+    package versions, and changelogs (allowing RPM package names and running
+    changelog queries in pvedaemon).
+
+  * daemons: create accept lock files for pvedaemon, pveproxy, and spiceproxy
+    before dropping privileges, and configure RuntimeDirectory in
+    pveproxy.service.
+
+  * vzdump: load plugins via Perl @INC instead of a hardcoded path.
+
+  * pve8to9: avoid logging failures when older kernel metapackages are not
+    installed.
+
+  * d/control: bump versioned dependencies on libpve-storage-perl and
+    proxmox-widget-toolkit.
+
+ -- Lierfang Support Team <itsupport@lierfang.com>  Mon, 07 Dec 2026 10:41:01 +0800
+
 pve-manager (8.4.19) bookworm; urgency=medium
 
   * api: vnc/termproxy: bind VNC and SPICE tickets to the listen port to
