@@ -96,6 +96,17 @@ Ext.define('PVE.button.ConsoleButton', {
             },
         },
         {
+            itemId: 'rdpwebmenu',
+            text: 'RDP (Web)',
+            type: 'rdpweb',
+            iconCls: 'pve-itype-icon-vds-connect',
+            hidden: true,
+            handler: function (button) {
+                let view = this.up('button');
+                view.openConsole(button.type);
+            },
+        },
+        {
             text: 'xterm.js',
             itemId: 'xtermjs',
             iconCls: 'pve-itype-icon-xtermjs',
@@ -117,5 +128,6 @@ Ext.define('PVE.button.ConsoleButton', {
         me.callParent();
 
         me.down('#rdpmenu').setVisible(me.consoleType === 'kvm');
+        me.down('#rdpwebmenu').setVisible(me.consoleType === 'kvm');
     },
 });

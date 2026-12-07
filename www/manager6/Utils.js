@@ -1501,6 +1501,8 @@ Ext.define('PVE.Utils', {
                 PVE.Utils.openSpiceViewer(url, params);
             } else if (viewer === 'rdp' && consoleType === 'kvm') {
                 PVE.Utils.openRdpViewer(vmid, nodename);
+            } else if (viewer === 'rdpweb' && consoleType === 'kvm') {
+                PVE.Utils.openRdpWebViewer(vmid, nodename, vmname);
             } else {
                 throw `unknown viewer type '${viewer}'`;
             }
@@ -1641,6 +1643,22 @@ Ext.define('PVE.Utils', {
                     PVE.Utils.downloadWithName(rdpDownload, 'pve-rdp.vds');
                 },
             });
+        },
+
+        // the noVNC console with FreeRDP's web client (rdp=1) in place of VNC
+        openRdpWebViewer: function (vmid, nodename, vmname) {
+            var url = Ext.Object.toQueryString({
+                console: 'kvm',
+                novnc: 1,
+                rdp: 1,
+                vmid: vmid,
+                vmname: vmname,
+                node: nodename,
+            });
+            var nw = window.open('?' + url, '_blank', 'innerWidth=745,innerheight=427');
+            if (nw) {
+                nw.focus();
+            }
         },
 
         openTreeConsole: function (tree, record, item, index, e) {

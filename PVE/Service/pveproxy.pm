@@ -284,6 +284,11 @@ sub get_index {
     $template->process("$dir/index.html.tpl", $vars, \$page) || die $template->error(), "\n";
 
     my $headers = HTTP::Headers->new(Content_Type => "text/html; charset=utf-8");
+    # the RDP console (FreeRDP's web client) runs threads, which need cross-origin isolation
+    if ($novnc && $args->{rdp}) {
+        $headers->header('Cross-Origin-Opener-Policy' => 'same-origin');
+        $headers->header('Cross-Origin-Embedder-Policy' => 'require-corp');
+    }
     my $resp = HTTP::Response->new(200, "OK", $headers, $page);
 
     return $resp;
