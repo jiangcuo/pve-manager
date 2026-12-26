@@ -122,6 +122,11 @@ Ext.define('PVE.VMSummaryBase', {
             success: function (response) {
                 var d = response.result.data;
                 var kv = PVE.Workspace.obj_to_kv(d, me.config_keys);
+                kv.forEach(function (item) {
+                    if (item.key === 'name' || item.key === 'hostname') {
+                        item.value = PVE.Utils.guestNameToDisplay(item.value);
+                    }
+                });
                 vm_cfg.setData(kv);
             },
             failure: error_handler,

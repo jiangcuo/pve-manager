@@ -81,7 +81,7 @@ Ext.define('PVE.NodeSummary', {
                 },
                 grouped: true,
                 itemTpl: [
-                    '{name}<br>',
+                    '{[Ext.htmlEncode(PVE.Utils.guestNameToDisplay(values.name))]}<br>',
                     '<small>',
                     'id: {vmid} ',
                     '<tpl if="uptime">',

@@ -64,7 +64,7 @@ Ext.define('PVE.TaskViewer', {
 
                 var text = '';
                 Ext.Array.each(d, function (el) {
-                    text += Ext.htmlEncode(el.t) + '\n';
+                    text += Ext.htmlEncode(Proxmox.Utils.decodePunycodeText(el.t)) + '\n';
                 });
                 logCmp.setData({ text: text });
             },
