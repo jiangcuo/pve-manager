@@ -9,6 +9,7 @@ PERLSOURCE = 			\
 	AutoBalloon.pm		\
 	CertCache.pm		\
 	CertHelpers.pm		\
+	ClusterFanout.pm	\
 	ExtMetric.pm		\
 	HTTPServer.pm		\
 	Jobs.pm			\

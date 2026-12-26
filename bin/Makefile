@@ -12,6 +12,8 @@ CLITOOLS = \
 	pvesr \
 	pvenode \
 	pvesh \
+	pvescp \
+	pvessh \
 	pve7to8 \
 	pve8to9 \
 
@@ -27,8 +29,7 @@ SCRIPTS =  			\
 	pveupgrade		\
 	pveupdate		\
 	pveperf			\
-	pvereport		\
-	pvessh
+	pvereport
 
 HELPERS =			\
 	pve-startall-delay	\

@@ -1,0 +1,69 @@
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+
+use PVE::CLI::pvescp;
+use PVE::ClusterFanout;
+
+# show the progress right away, even if the output is piped into another tool
+$| = 1;
+
+# allow options before the source and target paths, and keep progress output
+# away from a machine readable result
+@ARGV = @{ PVE::ClusterFanout::prepare_cli_args(PVE::CLI::pvescp::cli_properties(), \@ARGV) };
+
+# run_cli_handler() exits by itself on success, and the result formatter exits
+# with 1 if a node failed. Catch everything else so that a refused or invalid
+# command always exits with 2 instead of whatever errno happens to be set when
+# an uncaught die propagates.
+eval { PVE::CLI::pvescp->run_cli_handler(); };
+if (my $err = $@) {
+    $err .= "\n" if $err !~ m/\n$/;
+    print STDERR $err;
+    exit(2);
+}
+
+__END__
+
+=head1 NAME
+
+pvescp - copy files between cluster nodes in parallel
+
+=head1 SYNOPSIS
+
+B<pvescp push> [I<OPTIONS>] I<source>... I<target>
+
+B<pvescp pull> [I<OPTIONS>] I<source>... I<target-directory>
+
+B<pvescp nodes> [I<OPTIONS>]
+
+=head1 DESCRIPTION
+
+B<push> copies local files or directories to all other online nodes of the
+cluster. B<pull> collects files from all nodes, including the local one, into
+I<target-directory>/I<node>/. B<nodes> lists the nodes which would be used.
+
+Files are copied with L<rsync(1)>, so a trailing slash on a source directory
+copies its content instead of the directory itself.
+
+F</etc/pve> is refused as target, as the cluster file system already replicates
+it to every node. Use B<pvescp help push> or B<pvescp help pull> for the list of
+all options.
+
+=head1 EXIT STATUS
+
+1 if the transfer failed for at least one node, 2 if the command line was
+refused, and 0 otherwise.
+
+=head1 EXAMPLES
+
+    pvescp push /etc/myapp/app.conf /etc/myapp/
+    pvescp push --mkdir --nodes pve1,pve2 ./conf/ /etc/myapp/
+    pvescp pull /var/log/syslog /tmp/logs/
+
+=head1 SEE ALSO
+
+pvessh(1), rsync(1)
+
+=cut

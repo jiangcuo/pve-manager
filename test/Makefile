@@ -5,7 +5,7 @@ all:
 export PERLLIB=..
 
 .PHONY: check
-check: test-replication test-balloon test-vzdump test-osd
+check: test-replication test-balloon test-vzdump test-osd test-clusterfanout test-pvescp test-pvessh
 
 .PHONY: test-balloon
 test-balloon:
@@ -27,6 +27,18 @@ test-vzdump-guest-included:
 .PHONY: test-vzdump-new
 test-vzdump-new:
 	./vzdump_new_test.pl
+
+.PHONY: test-clusterfanout
+test-clusterfanout:
+	./clusterfanout_test.pl
+
+.PHONY: test-pvescp
+test-pvescp:
+	./pvescp_test.pl
+
+.PHONY: test-pvessh
+test-pvessh:
+	./pvessh_test.pl
 
 .PHONY: test-osd
 test-osd:
