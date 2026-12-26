@@ -1,3 +1,23 @@
+pve-manager (8.4.19-pxvirt2) bookworm; urgency=medium
+
+  * ui: load the punycode library in the desktop and mobile web interface, so
+    that non-ASCII VM and container names, for example Chinese ones, are
+    accepted.
+
+  * ui: mobile: show decoded names in the guest list, the guest configuration
+    and the task log.
+
+  * cli: add pvescp to copy files to, or collect them from, all cluster nodes
+    in parallel.
+
+  * cli: rewrite pvessh on top of a module shared with pvescp. The output is
+    shown while the command runs, offline nodes are skipped, and there is a man
+    page and shell completion now. The short options and the '--no-<option>'
+    forms are gone, options have to be given before the command, and SSH host
+    keys are checked unless '--add-host-keys' is used.
+
+ -- Lierfang Support Team <itsupport@lierfang.com>  Sat, 26 Dec 2026 19:00:01 +0800
+
 pve-manager (8.4.19-pxvirt1) bookworm; urgency=medium
 
   * ui: qemu: add unattended OS installation support in the create wizard (under
